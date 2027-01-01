@@ -1,27 +1,73 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Rank and File</title>
-<meta name="description" content="Drill writing for military marching bands. By approval only.">
+<title>Rank and File: drill writing for military marching bands</title>
+<meta name="description" content="Drill writing software for Texas military marching bands. Pick a move, give it counts, and watch your band march it. By approval only.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
 <style id="shcss">
-:root{color-scheme:light dark;--panel:light-dark(#fbfcff,#0d1338);--ink:light-dark(#0b1030,#f2f4ff);--dim:light-dark(#55608a,#a3addb);--line:light-dark(#cdd4e6,#303a78);--soft:light-dark(#e6ebf6,#1a2256);--act:light-dark(#1b3fb5,#ffd76a);--bad:light-dark(#b8201a,#ff9a8f)}
-*{box-sizing:border-box}body{margin:0;background:#1f6a3c;color:var(--ink);font:400 16.5px/1.45 Archivo,system-ui,sans-serif}
-#sh{position:relative;min-height:100dvh;display:flex;flex-direction:column}#shf{position:absolute;inset:0;width:100%;height:100%}#sht{position:relative;padding:22px 20px;min-height:38dvh;color:#fff;font:900 clamp(44px,13vw,64px)/.9 Archivo,system-ui,sans-serif;font-stretch:125%;letter-spacing:-.045em;text-shadow:0 2px 24px #0b103066}
-#sh main{position:relative;flex:1;background:var(--panel);padding:24px 20px calc(24px + env(safe-area-inset-bottom));border-radius:16px 16px 0 0}
-#sh h1,#sh h2{font:800 27px/1.1 Archivo,system-ui,sans-serif;font-stretch:112%;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}#sh p{margin:0 0 16px;color:var(--dim)}#sh p.say{color:var(--bad)}
-#sh label{display:block;font-size:14.5px;font-weight:600;color:var(--ink);margin-bottom:12px}#sh input{display:block;width:100%;min-height:50px;margin-top:5px;padding:8px 12px;font:inherit;font-weight:400;font-size:16.5px;color:var(--ink);background:none;border:1.5px solid var(--line);border-radius:8px}
-#sh button{display:block;width:100%;min-height:52px;margin-top:8px;padding:8px 16px;text-align:center;font:700 17px/1.2 Archivo,system-ui,sans-serif;color:var(--ink);background:var(--soft);border:0;border-radius:8px;cursor:pointer}#sh button.go{background:#ffc629;color:#0b1030}#sh button.lk{background:none;color:var(--act);text-decoration:underline;min-height:44px}#sh button:disabled{opacity:.55}#sh :focus-visible{outline:3px solid #ffc629;outline-offset:2px}#sh video{display:block;width:100%;aspect-ratio:16/10;border-radius:8px;background:#0b1030}#sh h3{font:700 17px/1.3 Archivo,system-ui,sans-serif;margin:4px 0 8px}#sh summary{padding:12px 0;cursor:pointer;color:var(--act);font-weight:600}#sh .sg{margin-top:12px}#sh small{display:block;margin-top:20px;color:var(--dim);font-size:13px}
-@media(min-width:800px){#sh{flex-direction:row}#sht{flex:1;min-height:0;align-self:flex-end;padding:0 0 44px 48px;font-size:clamp(72px,10vw,164px)}#sh main{flex:0 0 min(460px,46vw);min-height:100dvh;border-radius:0;padding:48px 40px;display:flex;flex-direction:column;justify-content:center}}
-
-:root{--panel:light-dark(#fafbf8,#1b2a28);--ink:light-dark(#182b26,#edf1e8);--dim:light-dark(#52645d,#b4c5b8);--line:light-dark(#c8d3cc,#43564c);--soft:light-dark(#e4eae4,#2e4139);--act:light-dark(#24594b,#ebd3a4)}
-#shf{filter:saturate(.65) brightness(.65)}
-#sht{display:flex;flex-direction:column;justify-content:flex-end;gap:18px;min-height:38dvh;padding:24px 24px 30px;text-shadow:none;background:linear-gradient(90deg,#122d26bb,#122d2622);font-stretch:100%}
-.shbrand{font:800 15px/1.2 Archivo,system-ui,sans-serif;letter-spacing:.11em;color:#e7d0a4}.shname{font:800 clamp(32px,7.6vw,78px)/1.02 Archivo,system-ui,sans-serif;letter-spacing:-.045em}.shsub{font:500 16px/1.4 Archivo,system-ui,sans-serif;letter-spacing:0;color:#dce8df}
-#sh main{border-radius:0;padding:27px 24px}#sh h1,#sh h2{font-stretch:100%;font-size:26px;letter-spacing:-.03em}#sh input,#sh button,#sh video{border-radius:4px}#sh button.go{background:#315b51;color:white}#sh button:not(.go):not(.lk){border:1px solid var(--line);background:var(--panel)}#sh button.lk{font-size:15px}
-@media(min-width:800px){#sht{align-self:stretch;justify-content:flex-end;padding:48px;min-height:100dvh}.shname{font-size:clamp(46px,6.6vw,104px)}.shsub{font-size:19px}#sh main{padding:48px 40px;flex-basis:min(480px,42vw)}}
+:root{color-scheme:light;--deep:#122d26;--green:#24594b;--tan:#e7d0a4;--paper:#fafbf8;--ink:#182b26;--dim:#52645d;--line:#c8d3cc;--soft:#eef1ea;--bad:#b8201a;--panel:#fafbf8;--act:#24594b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 Archivo,system-ui,sans-serif}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#sh a{color:inherit}#sh :focus-visible{outline:3px solid #ffc629;outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+/* top bar */
+.bar{position:absolute;inset:0 0 auto 0;z-index:2;color:#fff}.bar .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.mark{font:800 20px/1 Archivo,system-ui,sans-serif;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+.bar nav{display:flex;gap:26px}.bar nav a{font-weight:500;font-size:15.5px;text-decoration:none;opacity:.86}.bar nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.bar .in{font-weight:700;font-size:15.5px;text-decoration:none;padding:9px 16px;border:1px solid #ffffff66;border-radius:4px}.bar .in:hover{background:#ffffff1c}
+@media(max-width:760px){.bar nav{display:none}}
+/* first screen */
+.top{position:relative;background:var(--deep);color:#fff;overflow:hidden}#shf{position:absolute;inset:0;width:100%;height:100%;filter:saturate(.6) brightness(.5)}
+.top::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#122d26f2 0,#122d26b8 46%,#122d2633 100%)}
+.top .wrap{position:relative;z-index:1;display:grid;gap:36px;padding-top:116px;padding-bottom:56px}
+#sht{display:block}.shname{display:block;font:800 clamp(40px,6.4vw,84px)/1 Archivo,system-ui,sans-serif;letter-spacing:-.045em;text-wrap:balance}
+.shsub{display:block;margin-top:22px;max-width:33em;font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:#dce8df}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin:28px 0 0;padding:0;list-style:none;font-size:15.5px;color:#e7d0a4;font-weight:600}
+#shm{background:var(--paper);color:var(--ink);border-radius:6px;padding:28px 26px;box-shadow:0 24px 60px #0008;scroll-margin-top:24px}
+@media(min-width:900px){.top .wrap{grid-template-columns:minmax(0,1fr) 420px;align-items:center;gap:64px;min-height:min(760px,100dvh);padding-bottom:72px}}
+/* the sign in card: what shell.js writes */
+#shm h1,#shm h2{font:800 24px/1.15 Archivo,system-ui,sans-serif;letter-spacing:-.03em;margin:0 0 8px;text-wrap:balance}#shm p{margin:0 0 16px;color:var(--dim);font-size:16px}#shm p.say{color:var(--bad)}
+#shm label{display:block;font-size:14.5px;font-weight:600;margin-bottom:12px}#shm input{display:block;width:100%;min-height:50px;margin-top:5px;padding:8px 12px;font:inherit;font-size:16.5px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:4px}
+#shm button{display:block;width:100%;min-height:52px;margin-top:8px;padding:8px 16px;text-align:center;font:700 17px/1.2 Archivo,system-ui,sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:4px;cursor:pointer}#shm button.go{background:#315b51;border-color:#315b51;color:#fff}#shm button.go:hover{background:#24493f}#shm button.lk{background:none;border:0;color:var(--act);text-decoration:underline;min-height:44px;font-size:15px}#shm button:disabled{opacity:.55}
+#shm video{display:block;width:100%;aspect-ratio:16/10;border-radius:4px;background:#0b1030}#shm h3{font:700 17px/1.3 Archivo,system-ui,sans-serif;margin:4px 0 8px}#shm summary{padding:12px 0;cursor:pointer;color:var(--act);font-weight:600}#shm .sg{margin-top:12px}#shm small{display:block;margin-top:18px;color:var(--dim);font-size:13px}
+/* the rest of the page */
+.band{padding:88px 0}.band.alt{background:var(--soft)}.band.dark{background:var(--deep);color:#eef3ec}
+.band h2{font:800 clamp(28px,3.4vw,44px)/1.08 Archivo,system-ui,sans-serif;letter-spacing:-.035em;margin:0 0 14px;max-width:18em;text-wrap:balance}.lead{max-width:38em;margin:0;color:var(--dim);font-size:19px}.dark .lead{color:#c5d6ca}
+.shot{display:block;width:100%;height:auto;margin-top:44px;border:1px solid var(--line);border-radius:6px;box-shadow:0 30px 70px -30px #122d2666}
+.row{display:grid;gap:36px;align-items:center}.row h2{font-size:clamp(26px,2.8vw,38px)}.row ul{margin:20px 0 0;padding:0 0 0 20px;color:var(--ink)}.row li{margin:0 0 8px}.row .shot{margin:0}
+@media(min-width:900px){.row{grid-template-columns:5fr 7fr;gap:64px}}
+.grid{display:grid;gap:0;margin-top:44px;border-top:1px solid #ffffff2e}.grid div{padding:26px 0;border-bottom:1px solid #ffffff2e}.grid h3{font:700 20px/1.25 Archivo,system-ui,sans-serif;letter-spacing:-.015em;margin:0 0 6px;color:#fff}.grid p{margin:0;color:#c5d6ca;font-size:16.5px;max-width:30em}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr;column-gap:64px}}
+.steps{display:grid;gap:28px;margin:44px 0 0;padding:0;list-style:none;counter-reset:s}.steps li{counter-increment:s;padding-top:18px;border-top:3px solid var(--green)}.steps li::before{content:counter(s);display:block;font:800 34px/1 Archivo,system-ui,sans-serif;color:var(--green);margin-bottom:10px}.steps h3{font:700 20px/1.25 Archivo,system-ui,sans-serif;margin:0 0 6px}.steps p{margin:0;color:var(--dim);font-size:16.5px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr);gap:40px}}
+.cta{display:inline-block;margin-top:30px;padding:15px 24px;background:var(--tan);color:#182b26!important;font-weight:700;text-decoration:none;border-radius:4px}.cta:hover{background:#f1dfba}
+.who{display:grid;gap:18px}.who p{margin:0;max-width:40em;font-size:19px;color:var(--ink)}
+footer{background:#0d211c;color:#a9bcb0;font-size:14.5px;padding:34px 0}footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}footer b{color:#fff;font-weight:800;font-size:17px;margin-right:auto}footer a{text-decoration:underline;text-underline-offset:3px}
 </style></head><body>
-<div id="sh"><canvas id="shf" aria-hidden="true"></canvas><div id="sht"><span class="shbrand">RANK &amp; FILE</span><span class="shname">Write the drill.<br>Teach the show.</span><span class="shsub">Made for Texas military marching bands.</span></div><main id="shm" aria-live="polite"><p>Loading.</p></main></div>
+<div id="sh">
+<header class="bar"><div class="wrap"><a class="mark" href="#top">Rank and File</a><nav aria-label="On this page"><a href="#does">What it does</a><a href="#how">How to start</a><a href="#who">Who made it</a></nav><a class="in" href="#shm">Sign in</a></div></header>
+<section class="top" id="top"><canvas id="shf" aria-hidden="true"></canvas><div class="wrap">
+<div id="sht"><span class="shname">Write the drill.<br>Teach the show.</span><span class="shsub">Drill writing software for Texas military marching bands. Pick a move, give it counts, and watch your band march it.</span>
+<ul class="facts"><li>Countermarches, Texas turns, Queen Anne</li><li>3D playback</li><li>Count sheets for every student</li></ul></div>
+<main id="shm" aria-live="polite"><p>Loading.</p></main></div></section>
+
+<section class="band" id="does"><div class="wrap"><h2>You pick the move. It works out every marcher.</h2><p class="lead">A military drill is built from moves your band already knows. Choose one, set the counts, and each marcher's path, step size and foot are figured for you.</p>
+<img class="shot" src="how/siteapp.jpg" width="1280" height="800" alt="The Rank and File workspace: a band of 96 opening into moving diamonds, with the list of moves along the bottom" loading="lazy"></div></section>
+
+<section class="band alt"><div class="wrap row"><div><h2>See it march before you teach it</h2><p class="lead">Watch from the press box, the stands or straight overhead, with your own music.</p><ul><li>Right heel on the yard line in the 6 to 5</li><li>Left foot kick on the step off</li><li>Mark time, halts, flanks and to the rears on the right count</li></ul></div>
+<img class="shot" src="how/sitefield.jpg" width="1100" height="450" alt="A band marching in a block on a football field, seen from the stands" loading="lazy"></div></section>
+
+<section class="band dark"><div class="wrap"><h2>Made for the way military bands rehearse</h2><p class="lead">Everything after the drill is written is here too.</p>
+<div class="grid"><div><h3>Count sheets and a drill book</h3><p>Print a count sheet for every student and a drill book for your staff.</p></div><div><h3>It checks your drill</h3><p>Collisions, spacing and a wrong foot on the line are flagged, each with a way to fix it.</p></div><div><h3>Describe a show</h3><p>Type what you want in plain words and get a full drill to start from.</p></div><div><h3>Rehearsal room</h3><p>Run the count from your phone on the field while your staff follows along.</p></div><div><h3>Share with your staff</h3><p>Send a link to view or edit, and go back to any earlier version.</p></div><div><h3>Your stadium</h3><p>Pick a field, set your uniform colors and add your own logo at midfield.</p></div></div></div></section>
+
+<section class="band" id="how"><div class="wrap"><h2>How to start</h2><p class="lead">Accounts are approved one at a time, so only directors and their staff get in.</p>
+<ol class="steps"><li><h3>Ask for an account</h3><p>Give your name, school and email.</p></li><li><h3>Get approved</h3><p>The page opens by itself as soon as you are approved.</p></li><li><h3>Write your first drill</h3><p>Start from a finished show or a blank field. Short videos show you how.</p></li></ol>
+<a class="cta" href="#shm">Ask for an account</a></div></section>
+
+<section class="band alt" id="who"><div class="wrap who"><h2>Made by a Texas band director</h2><p>Rank and File is written by Jaylon Stewart for military bands, because the tools we had were hard to use and easy to get wrong. It is built around how these bands really march.</p></div></section>
+
+<footer><div class="wrap"><b>Rank and File</b><span>Copyright 2026 Jaylon Stewart. All rights reserved.</span><a href="#top">Back to top</a></div></footer>
+</div>
 <noscript>This page needs JavaScript.</noscript>
-<script src="supabase.js?v=cff1c8bc"></script><script src="shell.js?v=ac3ffab0"></script>
+<script src="supabase.js?v=cff1c8bc"></script><script src="shell.js?v=b9d24149"></script>
 </body></html>
