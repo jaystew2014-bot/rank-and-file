@@ -3,16 +3,18 @@
 <title>Rank and File</title>
 <meta name="description" content="Drill writing for military marching bands. By approval only.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;600;700&family=Saira:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
 <style id="shcss">
-:root{color-scheme:light dark;--bg:light-dark(#f4f5f8,#0c111e);--panel:light-dark(#fff,#141b2d);--ink:light-dark(#141a29,#edf0f8);--dim:light-dark(#5d667b,#9aa5bf);--line:light-dark(#d3d9e6,#27314a);--royal:#1b3fb5;--act:light-dark(#1b3fb5,#a3baff);--bad:light-dark(#b3261e,#ff9d94)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.45 Saira,system-ui,sans-serif}
-#sh{min-height:100dvh;display:grid;place-items:center;padding:20px 16px}#sh main{width:min(420px,100%);background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--royal);border-radius:16px;padding:22px}
-#sh h1{font:700 32px/1.1 "Saira Semi Condensed",Saira,system-ui,sans-serif;margin:0 0 6px}#sh h2{font:700 24px/1.2 "Saira Semi Condensed",Saira,system-ui,sans-serif;margin:0 0 6px}#sh p{margin:0 0 14px;color:var(--dim)}#sh p.say{color:var(--bad)}
-#sh label{display:block;font-size:15px;color:var(--dim);margin-bottom:12px}#sh input{display:block;width:100%;min-height:48px;margin-top:4px;padding:8px 12px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px}
-#sh button{display:block;width:100%;min-height:50px;margin-top:10px;font:600 17px/1.2 Saira,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;cursor:pointer}#sh button.go{background:var(--royal);border-color:var(--royal);color:#fff}#sh button.lk{border:0;background:none;color:var(--act);text-decoration:underline;min-height:44px}#sh button:disabled{opacity:.55}#sh :focus-visible{outline:3px solid #ffc72c;outline-offset:2px}#sh video{display:block;width:100%;aspect-ratio:16/10;border-radius:12px;background:#0c111e}#sh h3{font:600 18px/1.3 Saira,system-ui,sans-serif;margin:4px 0 8px}#sh summary{padding:12px 0;cursor:pointer;color:var(--act)}#sh .sg{margin-top:12px}#sh small{display:block;margin-top:16px;color:var(--dim);font-size:13px}
+:root{color-scheme:light dark;--panel:light-dark(#fbfcff,#0d1338);--ink:light-dark(#0b1030,#f2f4ff);--dim:light-dark(#55608a,#a3addb);--line:light-dark(#cdd4e6,#303a78);--soft:light-dark(#e6ebf6,#1a2256);--act:light-dark(#1b3fb5,#ffd76a);--bad:light-dark(#b8201a,#ff9a8f)}
+*{box-sizing:border-box}body{margin:0;background:#1f6a3c;color:var(--ink);font:400 16.5px/1.45 Archivo,system-ui,sans-serif}
+#sh{position:relative;min-height:100dvh;display:flex;flex-direction:column}#shf{position:absolute;inset:0;width:100%;height:100%}#sht{position:relative;padding:22px 20px;min-height:38dvh;color:#fff;font:900 clamp(44px,13vw,64px)/.9 Archivo,system-ui,sans-serif;font-stretch:125%;letter-spacing:-.045em;text-shadow:0 2px 24px #0b103066}
+#sh main{position:relative;flex:1;background:var(--panel);padding:24px 20px calc(24px + env(safe-area-inset-bottom));border-radius:16px 16px 0 0}
+#sh h1,#sh h2{font:800 27px/1.1 Archivo,system-ui,sans-serif;font-stretch:112%;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}#sh p{margin:0 0 16px;color:var(--dim)}#sh p.say{color:var(--bad)}
+#sh label{display:block;font-size:14.5px;font-weight:600;color:var(--ink);margin-bottom:12px}#sh input{display:block;width:100%;min-height:50px;margin-top:5px;padding:8px 12px;font:inherit;font-weight:400;font-size:16.5px;color:var(--ink);background:none;border:1.5px solid var(--line);border-radius:8px}
+#sh button{display:block;width:100%;min-height:52px;margin-top:8px;padding:8px 16px;text-align:center;font:700 17px/1.2 Archivo,system-ui,sans-serif;color:var(--ink);background:var(--soft);border:0;border-radius:8px;cursor:pointer}#sh button.go{background:#ffc629;color:#0b1030}#sh button.lk{background:none;color:var(--act);text-decoration:underline;min-height:44px}#sh button:disabled{opacity:.55}#sh :focus-visible{outline:3px solid #ffc629;outline-offset:2px}#sh video{display:block;width:100%;aspect-ratio:16/10;border-radius:8px;background:#0b1030}#sh h3{font:700 17px/1.3 Archivo,system-ui,sans-serif;margin:4px 0 8px}#sh summary{padding:12px 0;cursor:pointer;color:var(--act);font-weight:600}#sh .sg{margin-top:12px}#sh small{display:block;margin-top:20px;color:var(--dim);font-size:13px}
+@media(min-width:800px){#sh{flex-direction:row}#sht{flex:1;min-height:0;align-self:flex-end;padding:0 0 44px 48px;font-size:clamp(72px,10vw,164px)}#sh main{flex:0 0 min(460px,46vw);min-height:100dvh;border-radius:0;padding:48px 40px;display:flex;flex-direction:column;justify-content:center}}
 </style></head><body>
-<div id="sh"><main id="shm" aria-live="polite"><h1>Rank and File</h1><p>Loading.</p></main></div>
+<div id="sh"><canvas id="shf" aria-hidden="true"></canvas><div id="sht">Rank<br>and<br>File</div><main id="shm" aria-live="polite"><p>Loading.</p></main></div>
 <noscript>This page needs JavaScript.</noscript>
-<script src="supabase.js?v=cff1c8bc"></script><script src="shell.js?v=6994aa38"></script>
+<script src="supabase.js?v=cff1c8bc"></script><script src="shell.js?v=b11276bb"></script>
 </body></html>
