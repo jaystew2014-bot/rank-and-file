@@ -40,7 +40,8 @@ function chartDraw(w,h){
  for(let i=0;i<sample.n;i++){const p=poseAt(t,i);g.beginPath();g.arc(X(p[0]),Y(p[1]),rad,0,Math.PI*2);g.fillStyle='#f1f3d9';g.fill();g.strokeStyle='#11251b';g.lineWidth=.6;g.stroke();}
 }
 function switchView(v){view=v==='perspective'&&ok?'perspective':'chart';stage.dataset.view=view;chart.hidden=view!=='chart';if(R.canvas())R.canvas().hidden=view!=='perspective';views.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));status.textContent=view==='perspective'?'Interactive 3D demo':ok?'Live drill chart':'Drill chart · 3D unavailable';first=true;dirty=true;}
-function layout(){const w=stage.clientWidth;stage.style.setProperty('--field-h',Math.round(Math.max(245,Math.min(390,w*.67)))+'px');if(ok&&sample)R.setQuality(compact()||sample.n>150?'performance':'auto');dirty=true;first=true;}
+let softV=null;function soft(){if(softV===null){softV=false;try{const c=R.canvas(),g=c&&(c.getContext('webgl2')||c.getContext('webgl')),e=g&&g.getExtension('WEBGL_debug_renderer_info');softV=!!e&&/swiftshader|llvmpipe|software|basic render/i.test(g.getParameter(e.UNMASKED_RENDERER_WEBGL))}catch(x){}}return softV}
+function layout(){const w=stage.clientWidth;stage.style.setProperty('--field-h',Math.round(Math.max(245,Math.min(390,w*.67)))+'px');if(ok&&sample)R.setQuality(soft()||compact()||sample.n>150?'performance':'auto');dirty=true;first=true;}
 function draw(){
  if(!sample||loading)return;const w=stage.clientWidth,h=compact()?parseFloat(stage.style.getPropertyValue('--field-h')):stage.clientHeight;if(w<10||h<10)return;
  if(view==='perspective'&&ok){try{
