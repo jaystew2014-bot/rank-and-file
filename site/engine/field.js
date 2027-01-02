@@ -1,0 +1,20 @@
+/* Field drawing only; no drill generation or move definitions. */
+(()=>{const W=160/3,HASH=20;
+function paint(g, X, Y, k, o = {}) { const up = !!o.flip; g.save(); g.strokeStyle = g.fillStyle = o.ink || '#fff'; g.lineCap = 'butt'; g.lineWidth = o.lw || Math.max(.7, k / 9); g.beginPath();
+  if (k > 2.4) for (let x = -49; x < 50; x++) if (x % 5) for (const [a, b] of [[.11, .78], [HASH - 1 / 3, HASH + 1 / 3], [W - HASH - 1 / 3, W - HASH + 1 / 3], [W - .78, W - .11]]) { g.moveTo(X(x), Y(a)); g.lineTo(X(x), Y(b)); }
+  for (let x = -45; x <= 45; x += 5) for (const y of [HASH, W - HASH]) { g.moveTo(X(x) - k / 3, Y(y)); g.lineTo(X(x) + k / 3, Y(y)); } g.stroke();
+  g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.font = '700 100px "Saira Semi Condensed","Arial Narrow",Arial,sans-serif';
+  for (let x = -40; x <= 40; x += 10) for (const back of [0, 1]) { const turn = back ? !up : up, n = String(50 - Math.abs(x)); g.save(); g.translate(X(x), Y(back ? W - 7 : 7)); if (turn) g.rotate(Math.PI);
+    [...n].forEach((ch, i) => { const m = g.measureText(ch), bw = m.actualBoundingBoxLeft + m.actualBoundingBoxRight, h = m.actualBoundingBoxAscent + Math.max(0, m.actualBoundingBoxDescent), w = ch == '1' ? .7 : 4 / 3; g.save(); g.translate((i ? 1 : -1) * k - w * k / 2, 0); g.scale(w * k / bw, 2 * k / h); g.fillText(ch, m.actualBoundingBoxLeft, -Math.max(0, m.actualBoundingBoxDescent)); g.restore(); });
+    if (x && k > 4) { const s = (x < 0 ? -1 : 1) * (back ? -1 : 1), a = 1.95 * k; g.beginPath(); g.moveTo(s * (a + .97 * k), -1.35 * k); g.lineTo(s * a, -1.1 * k); g.lineTo(s * a, -1.6 * k); g.closePath(); g.fill(); } g.restore(); }
+  g.restore(); }
+/* the six to five grid: one box is two steps, so the right heel lands on every line. o.only draws it without the painted field */
+function boxes(g, X, Y, k, o = {}) { const S = 5 / 6, ln = (step, a, w) => { g.globalAlpha = a; g.lineWidth = w; g.beginPath(); for (let i = -72 / step; i <= 72 / step; i++) if (i * step % 6) { g.moveTo(X(i * step * S), Y(0)); g.lineTo(X(i * step * S), Y(W)); } for (let i = 1; i < 64 / step; i++) if (![24, 40].includes(i * step)) { g.moveTo(X(-60), Y(i * step * S)); g.lineTo(X(60), Y(i * step * S)); } g.stroke(); };
+  g.save(); g.lineCap = 'butt'; g.strokeStyle = g.fillStyle = o.ink || '#fff'; const u = o.lw || Math.max(.6, k / 16); if (k > 11) ln(1, o.only ? .16 : .13, u * .6); ln(2, o.only ? .42 : .34, u);
+  g.globalAlpha = o.only ? .95 : .7; g.lineWidth = u * 2; g.beginPath(); for (const y of [HASH, W - HASH]) { g.moveTo(X(-60), Y(y)); g.lineTo(X(60), Y(y)); } g.stroke();
+  if (o.only) { g.globalAlpha = 1; g.lineWidth = u * 2.2; g.beginPath(); for (let x = -50; x <= 50; x += 5) { g.moveTo(X(x), Y(0)); g.lineTo(X(x), Y(W)); } g.stroke(); g.font = `700 ${1.9 * k}px "Saira Semi Condensed","Arial Narrow",Arial,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; for (let x = -45; x <= 45; x += 5) for (const y of [1.7, W - 1.7]) { const n = String(50 - Math.abs(x)), w = g.measureText(n).width + k * .5; g.fillStyle = o.bg || '#0d1b3a'; g.fillRect(X(x) - w / 2, Y(y) - 1.05 * k, w, 2.1 * k); g.fillStyle = o.ink || '#fff'; g.fillText(n, X(x), Y(y) + .1 * k); } }
+  g.restore(); }
+/* the school name or logo at midfield */
+function midfield(g, X, Y, k, im, name, ink, flip) { const cx = X(0), cy = Y(W / 2); g.save(); if (im) { const q = Math.min(18 / im.width, 12 / im.height) * k; g.drawImage(im, cx - im.width * q / 2, cy - im.height * q / 2, im.width * q, im.height * q); } else if (name) { g.font = '700 100px "Saira Semi Condensed","Arial Narrow",Arial,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; const w = g.measureText(name).width, q = Math.min(16 * k / w, 4.6 * k / 74); g.translate(cx, cy); g.scale(q, q); g.lineJoin = 'round'; g.lineWidth = 12; g.strokeStyle = '#f6f8f4'; g.strokeText(name, 0, 0); g.fillStyle = ink || '#1a2857'; g.fillText(name, 0, 0); } g.restore(); }
+
+window.Drill={W,HASH,paint,boxes,midfield};})();
